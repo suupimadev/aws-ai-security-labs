@@ -101,9 +101,9 @@ aws logs describe-log-groups --log-group-name-prefix /aws-ai-security-labs/lab02
 
 | 項目 | 単価（確認方法） | 今回の見込み |
 |---|---|---|
-| Converse（Nova Micro、2 回） | 入力 $0.000042 / 出力 $0.000168 per 1K tokens（Lab 01 の請求額から逆算） | $0.00001 未満 |
-| CloudWatch Logs 取り込み | $0.76 / GB（AWS Pricing API） | 数 KB。月 5GB の無料枠内の見込み |
-| CloudWatch Logs 保存 | $0.033 / GB・月（AWS Pricing API） | 保存期間 1 日、数 KB |
+| Converse（Nova Micro、2 回） | 入力 0.000042 ドル / 出力 0.000168 ドル per 1K tokens（Lab 01 の請求額から逆算） | 0.00001 ドル未満 |
+| CloudWatch Logs 取り込み | 0.76 ドル / GB（AWS Pricing API） | 数 KB。月 5GB の無料枠内の見込み |
+| CloudWatch Logs 保存 | 0.033 ドル / GB・月（AWS Pricing API） | 保存期間 1 日、数 KB |
 | CloudTrail | トレイルを作らない | 追加料金なしの見込み（LookupEvents の料金は未確認） |
 | IAM、ログ設定 | 無料 | 0 |
 

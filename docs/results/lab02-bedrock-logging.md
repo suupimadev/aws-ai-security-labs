@@ -10,7 +10,7 @@
 | 項目 | 結果 | 確認方法 |
 |---|---|---|
 | 東京のモデル呼び出しログの設定 | 未設定（apply の直前にも再確認） | `GetModelInvocationLoggingConfiguration`（preflight） |
-| CloudWatch Logs の料金（東京） | 取り込み $0.76/GB、保存 $0.033/GB・月 | AWS Pricing API |
+| CloudWatch Logs の料金（東京） | 取り込み 0.76 ドル/GB、保存 0.033 ドル/GB・月 | AWS Pricing API |
 | Terraform の計画 | 作成 8・変更 0・削除 0 | `terraform plan` |
 
 ## 2. 検証結果（すべて期待どおり）
@@ -58,16 +58,16 @@ Cost Explorer の請求額（2026-11-23 分。2026-11-29 時点で見積もり�
 
 | サービス | 使用タイプ | 使用量 | 金額 |
 |---|---|---|---|
-| Amazon Bedrock | `APN1-NovaMicro-input-tokens` | 59 tokens | $0.000002478 |
-| Amazon Bedrock | `APN1-NovaMicro-output-tokens` | 4 tokens | $0.000000672 |
-| CloudWatch Logs | `APN1-DataProcessing-Bytes` | 約 2KB | $0（無料枠内） |
+| Amazon Bedrock | `APN1-NovaMicro-input-tokens` | 59 tokens | 0.000002478 ドル |
+| Amazon Bedrock | `APN1-NovaMicro-output-tokens` | 4 tokens | 0.000000672 ドル |
+| CloudWatch Logs | `APN1-DataProcessing-Bytes` | 約 2KB | 0 ドル（無料枠内） |
 | CloudTrail | ─ | ─ | 請求なし |
-| 合計 | | | **$0.00000315** |
+| 合計 | | | **0.00000315 ドル** |
 
-- トークン数は 2 回の合計（入力 7 + 52、出力 2 + 2）と一致。東京の単価（入力 $0.000042 / 出力 $0.000168 per 1K tokens）は Lab 01 で逆算した値と同じ。
+- トークン数は 2 回の合計（入力 7 + 52、出力 2 + 2）と一致。東京の単価（入力 0.000042 ドル / 出力 0.000168 ドル per 1K tokens）は Lab 01 で逆算した値と同じ。
 - ログの取り込み（`APN1-DataProcessing-Bytes`）は 2026-11-23 にだけ発生しており、Lab 02 の呼び出しログと判断した。
 - 同じ期間に出ている GuardDuty、CloudWatch の保存・アラームなどは、検証前（2026-11-22）から毎日同じように発生しており、Lab 02 とは無関係。
-- 確認に使った Cost Explorer API は 1 リクエスト $0.01 で、検証の費用より高い。
+- 確認に使った Cost Explorer API は 1 リクエスト 0.01 ドルで、検証の費用より高い。
 - 継続課金リソース: なし（destroy で全て削除済み）。
 
 ## 6. セキュリティ評価
